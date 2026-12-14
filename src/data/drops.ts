@@ -31,8 +31,8 @@ export const CHANNEL_INFO = {
     },
     {
       name: "GitHub",
-      href: "https://github.com",
-      handle: "daily-ai-lab",
+      href: "https://github.com/Yazancoder",
+      handle: "Yazancoder",
     },
   ] satisfies SocialLink[],
 }
@@ -49,8 +49,8 @@ export const DAILY_DROPS: DailyDrop[] = [
     slug: "coming-soon-hook-lab",
     summary:
       "Tomorrow's drop scores short-form video opening lines for curiosity and pacing, then generates three punchier rewrites. Scan back tomorrow or star the repo to get notified when it goes live.",
-    liveUrl: "https://daily-ai-lab.vercel.app",
-    githubUrl: "https://github.com/daily-ai-lab",
+    liveUrl: "https://smart-qr-hub-sepia.vercel.app/",
+    githubUrl: "https://github.com/Yazancoder/smart-qr-hub",
     toolsUsed: ["Antigravity", "AI Studio", "Next.js"],
     prompt: `Build a mobile-first "AI Hook & Retention Lab" web app in Next.js and Tailwind CSS.
 - Dark zinc-950 UI with crisp emerald/cyan accents and large, video-legible typography.
@@ -64,8 +64,8 @@ export const DAILY_DROPS: DailyDrop[] = [
     slug: "smart-qr-hub",
     summary:
       "A mobile-first link and prompt hub built for viewers scanning QR codes from short-form videos. Launch the live app, inspect the source code, or copy the exact AI prompt used to build it in one tap.",
-    liveUrl: "https://daily-ai-lab.vercel.app/?day=0",
-    githubUrl: "https://github.com/daily-ai-lab/smart-qr-hub",
+    liveUrl: "https://smart-qr-hub-sepia.vercel.app/?day=0",
+    githubUrl: "https://github.com/Yazancoder/smart-qr-hub",
     toolsUsed: ["Antigravity", "Next.js", "shadcn/ui"],
     prompt: `Build a sleek, high-contrast mobile-first web app called "Daily AI Lab" that acts as a link and prompt hub for viewers scanning a QR code from my short-form videos.
 
