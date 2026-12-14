@@ -44,6 +44,36 @@ export const CHANNEL_INFO = {
  */
 export const DAILY_DROPS: DailyDrop[] = [
   {
+    dayNumber: 2,
+    title: "ATS Resume & Job Match Optimizer",
+    slug: "ats-resume-optimizer",
+    summary:
+      "Paste your resume and any target job description to get an instant ATS match score, missing keyword gaps, and quantified bullet-point rewrites powered by Gemini AI.",
+    liveUrl: "https://day-02-resume-optimizer.vercel.app/",
+    githubUrl: "https://github.com/Yazancoder/day-02-resume-optimizer",
+    toolsUsed: ["Antigravity", "Gemini API", "Next.js", "Tailwind CSS", "Vercel"],
+    prompt: `Build a mobile-first "ATS Resume & Job Match Optimizer" web app in Next.js (App Router), TypeScript, and Tailwind CSS using existing \`@/components/ui\` components and \`lucide-react\` icons.
+
+### Architecture & Security
+- Create a server-side Next.js API route at \`src/app/api/optimize-resume/route.ts\` that reads \`process.env.GEMINI_API_KEY\` (never expose the key client-side) and uses the \`@google/genai\` SDK (\`gemini-3.8-flash\`) with structured JSON output.
+- Also support an optional \`x-custom-api-key\` header so users can optionally enter their own free Google AI Studio key in a subtle header modal (stored in \`localStorage\`).
+- Return clear, friendly error messages if the request fails or hits a rate limit.
+
+### Design & Core Features
+- **Clean Mobile-First Header:** High-contrast dark zinc theme (\`max-w-lg mx-auto\`) with cyan/emerald accents, app title, 1-line subtitle ("Check your ATS match score & rewrite weak resume bullets in seconds"), and a subtle gear icon for optional custom API key override.
+- **Dual Input Tabs, File Upload & 1-Click Sample Data:**
+  - Clean Tabs or stacked textareas for "Your Resume" and "Target Job Description", plus a prominent "Load Sample Resume & JD" button for instant 1-click testing during demos.
+  - Support uploading resume files (\`.txt\`, \`.doc\`/\`.docx\`, and \`.pdf\`) and extracting their text into the resume input.
+- **Structured AI Analysis Output:**
+  - **ATS Match Score Card:** Visual score (0–100%) with a color-coded status badge and a 2-sentence executive verdict.
+  - **Missing Keywords Section:** Red/amber badges listing high-impact skills/keywords found in the job description but missing from the resume.
+  - **Selectable Bullet Point Rewrites:** 3–4 before-and-after cards showing the original weak resume bullet vs. an action-verb, metrics-driven rewrite tailored to the job description. Include a 1-click "Copy" button on each card, a "Copy All Rewrites" button, and selection/apply controls so the user can choose which suggested changes to apply (or keep unchanged) to their resume.
+- **Export Updated Resume:** Add export buttons to download the updated resume (with only the selected/applied rewrites) as a \`.docx\` or \`.pdf\` file.
+
+### Custom Project README
+- Replace the generic starter \`README.md\` with a clean, project-specific \`README.md\` tailored to this ATS Resume & Job Match Optimizer—including an overview, key features, tech stack, required \`.env.local\` setup (\`GEMINI_API_KEY\`), and local run instructions.`,
+  },
+  {
     dayNumber: 1,
     title: "AI Receipt & Bill Splitter",
     slug: "ai-receipt-bill-splitter",
