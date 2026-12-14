@@ -44,21 +44,6 @@ export const CHANNEL_INFO = {
  */
 export const DAILY_DROPS: DailyDrop[] = [
   {
-    dayNumber: 1,
-    title: "Coming Soon — AI Hook & Retention Lab",
-    slug: "coming-soon-hook-lab",
-    summary:
-      "Tomorrow's drop scores short-form video opening lines for curiosity and pacing, then generates three punchier rewrites. Scan back tomorrow or star the repo to get notified when it goes live.",
-    liveUrl: "https://smart-qr-hub-sepia.vercel.app/",
-    githubUrl: "https://github.com/Yazancoder/smart-qr-hub",
-    toolsUsed: ["Antigravity", "AI Studio", "Next.js"],
-    prompt: `Build a mobile-first "AI Hook & Retention Lab" web app in Next.js and Tailwind CSS.
-- Dark zinc-950 UI with crisp emerald/cyan accents and large, video-legible typography.
-- Input textarea for a video script's opening 2 sentences + platform selector (Reels, Shorts, TikTok).
-- Use the @google/genai SDK with a BYOK (localStorage) Gemini API key input.
-- Output a 1-100 retention score, 3 specific friction points, and 3 punchy rewrite options with one-tap copy buttons.`,
-  },
-  {
     dayNumber: 0,
     title: "Smart QR Hub",
     slug: "smart-qr-hub",
