@@ -79,7 +79,7 @@ export const DAILY_DROPS: DailyDrop[] = [
     slug: "ai-receipt-bill-splitter",
     summary:
       "Snap or upload any restaurant or grocery receipt to extract every item, tax, and tip with Gemini AI, tap to assign shared or individual dishes to friends, and copy a clean split summary for WhatsApp.",
-    liveUrl: "https://YOUR-DAY-1-VERCEL-URL.vercel.app",
+    liveUrl: "https://day-01-receipt-splitter-nine.vercel.app/",
     githubUrl: "https://github.com/Yazancoder/day-01-receipt-splitter",
     toolsUsed: ["Antigravity", "Gemini API", "Next.js", "Tailwind CSS", "Vercel"],
     prompt: `Build a mobile-first "AI Receipt & Bill Splitter" web app in Next.js (App Router), TypeScript, and Tailwind CSS using existing @/components/ui components and lucide-react icons.
