@@ -44,6 +44,22 @@ export const CHANNEL_INFO = {
  */
 export const DAILY_DROPS: DailyDrop[] = [
   {
+    dayNumber: 4,
+    title: "CaptionFlow AI",
+    slug: "captionflow-ai",
+    summary:
+      "Extract YouTube closed captions (.SRT, .VTT, .TXT) in seconds—or auto-transcribe captionless audio/video with Gemini AI.",
+    liveUrl: "https://day-04-captionflow-ai.vercel.app/",
+    githubUrl: "https://github.com/Yazancoder/day-04-captionflow-ai",
+    toolsUsed: ["YouTube", "Subtitles", "Transcription", "Gemini AI", "Next.js"],
+    prompt: `Build a production-grade Next.js (App Router) + TypeScript + Tailwind CSS web application called **CaptionFlow AI**—a fast YouTube Closed Caption Extractor & AI Fallback Transcriber.
+
+1. **Primary Fast Path (YouTube CC Extraction):** Accept any YouTube URL and optional target language (\`Auto / Original\`, \`English\`, \`Arabic\`, \`Spanish\`, \`French\`). Create \`/api/extract\` to fetch video metadata (title, channel, thumbnail, duration) and existing manual/auto-generated captions via \`youtube-transcript-plus\`. If captions exist, return structured timestamped segments immediately with a \`Source: Official / Auto YouTube CC\` badge.
+2. **AI Fallback Path (Missing CC or Audio/Video Upload):** When a video has no captions or the user switches to the "Upload Audio / Video" tab (\`.mp3\`, \`.wav\`, \`.m4a\`, \`.mp4\`, \`.webm\` up to 20MB), route the media to \`/api/transcribe\` using \`@google/genai\` (\`gemini-2.5-flash\`) with \`inlineData\` and Structured Outputs (\`responseSchema\`) to generate accurate timestamped segments (\`startSeconds\`, \`endSeconds\`, \`text\`).
+3. **AI Post-Processing Studio:** Powered by \`gemini-2.5-flash\`, add one-click actions to **Clean & Punctuate**, **Translate Captions** (English <-> Arabic while preserving exact timestamps), and generate **Smart Summary & Clickable Chapters**.
+4. **Exports & UI:** Provide instant client-side \`.SRT\`, \`.VTT\`, and \`.TXT\` (timestamped or plain text) downloads, one-click copy, inline segment editing, live transcript search, and server-side \`GEMINI_API_KEY\` security.`,
+  },
+  {
     dayNumber: 3,
     title: "AI Lecture & Study Engine",
     slug: "ai-lecture-study-engine",
