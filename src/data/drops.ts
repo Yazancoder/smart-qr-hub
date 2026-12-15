@@ -44,6 +44,90 @@ export const CHANNEL_INFO = {
  */
 export const DAILY_DROPS: DailyDrop[] = [
   {
+    dayNumber: 3,
+    title: "AI Lecture & Study Engine",
+    slug: "ai-lecture-study-engine",
+    summary:
+      "Paste any YouTube transcript, lecture, or messy notes to instantly generate structured study notes, interactive active-recall flashcards, and a graded practice quiz powered by Gemini AI.",
+    liveUrl: "https://day-03-study-engine.vercel.app/",
+    githubUrl: "https://github.com/Yazancoder/day-03-study-engine",
+    toolsUsed: ["Antigravity", "Gemini API", "Next.js", "Tailwind CSS", "Vercel"],
+    prompt: `Build a complete, production-grade, mobile-first "AI Lecture & Study Engine" web app using Next.js (App Router), React, TypeScript (strict mode), Tailwind CSS, lucide-react, and existing @/components/ui primitives (button, card, badge, input, tabs, dialog).
+
+1. Backend API Route & Strict Gemini Structured Output (src/app/api/generate-study-kit/route.ts)
+Use the official @google/genai SDK (GoogleGenAI) with model gemini-3.8-flash.
+
+Read the API key from req.headers.get("x-custom-api-key") || process.env.GEMINI_API_KEY. If neither exists, return HTTP 401 with { error: "Missing Gemini API key. Add your free key in Settings." }.
+
+Validate the POST JSON body (sourceText and difficulty: "Beginner" | "Intermediate" | "Exam-Prep"): require sourceText to be at least 60 characters and at most 35,000 characters, returning HTTP 400 with a clear validation message otherwise.
+
+Enforce Structured JSON Output via config.responseMimeType = "application/json" and config.responseSchema (using Type from @google/genai) matching this exact TypeScript contract:
+
+export interface StudyConcept {
+  term: string;
+  definition: string; // Clear 1-2 sentence explanation
+  example: string; // Concrete real-world example or analogy
+}
+
+export interface Flashcard {
+  id: string;
+  front: string; // Concise question or prompt
+  back: string; // Crisp, memorable answer
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: [string, string, string, string]; // Exactly 4 choices
+  correctIndex: number; // Integer 0 to 3
+  explanation: string; // Why the correct answer is right
+}
+
+export interface StudyKitResult {
+  topicTitle: string;
+  estimatedReadMinutes: number;
+  tldrSummary: string; // 3-4 sentence executive synthesis
+  keyTakeaways: string[]; // 5-6 high-yield bullet points
+  coreConcepts: StudyConcept[]; // 4-6 key terms with definitions & examples
+  flashcards: Flashcard[]; // 6 active-recall flashcards
+  quiz: QuizQuestion[]; // 5 multiple-choice questions calibrated to requested difficulty
+}
+
+Wrap the Gemini call in a try/catch block handling rate limits (429), invalid keys (400/403), and network errors gracefully with clean JSON { error: string } responses.
+
+2. Mobile-First UI & UX (src/app/page.tsx + clean modular components in src/components/)
+Layout & Theme: High-contrast dark zinc palette (bg-zinc-950 text-zinc-100, max-w-lg mx-auto px-4 pb-20) with crisp violet/emerald accents and large, video-legible typography (text-base body, min-h-11 buttons).
+
+Sticky Compact Header:
+
+App icon + title "AI Study Engine" and 1-line subtitle "Turn any transcript, article, or notes into notes, flashcards & a quiz".
+
+Settings gear icon button opening a clean Dialog where users can optionally paste their own free Google AI Studio API key (localStorage key custom_gemini_api_key), save, or clear it, with a direct link to aistudio.google.com.
+
+Source Input Panel:
+
+Top utility bar with "Load Sample Lecture" button (populates a rich ~250-word lecture excerpt on How Modern AI Agents & Tool Calling Work so 1-click demos look super relevant) and "Clear" button.
+
+Clean textarea for pasting lecture transcripts, YouTube transcripts, or study notes with a live character counter and difficulty selector pills (Beginner, Intermediate, Exam-Prep).
+
+Prominent full-width "Generate Study Kit" button with multi-stage loading feedback ("Extracting core concepts...", "Building active-recall flashcards...", "Crafting practice quiz...") and disable guard while loading.
+
+Persist draft input and latest generated StudyKitResult in localStorage so refreshes never lose progress.
+
+Interactive 3-Tab Study Workspace (Smoothly scrolls into view on generation):
+
+Tab 1 — Smart Notes: Displays topicTitle, tldrSummary card, Key Takeaways checklist, and Core Concepts accordion/cards showing term, definition, and example badge—plus a 1-click "Copy Markdown Notes" button (Copied! confirmation) formatted cleanly for Notion or Obsidian.
+
+Tab 2 — Flashcards (1 / 6): Interactive flip/reveal card with smooth state toggle between Question (Front) and Answer (Back), Previous / Next buttons, a "Mark Mastered" toggle, and a progress counter.
+
+Tab 3 — Practice Quiz: Interactive 5-question multiple-choice quiz where tapping an option immediately highlights right (emerald) vs. wrong (rose) answers, reveals the explanation box, tracks live score (X / 5), and includes a "Retry Quiz" button at the end.
+
+3. Documentation & Self-Verification
+Replace README.md completely with a tailored, professional README for Day #3 — AI Lecture & Study Engine detailing features, architecture, tech stack, .env.local setup (GEMINI_API_KEY), local run commands, and Vercel deployment steps.
+
+Run npm run build (or pnpm build) after generating all files and fix any TypeScript, ESLint, or Next.js build errors before finishing so the app compiles cleanly with zero errors.`,
+  },
+  {
     dayNumber: 2,
     title: "ATS Resume & Job Match Optimizer",
     slug: "ats-resume-optimizer",
